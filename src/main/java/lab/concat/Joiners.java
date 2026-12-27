@@ -2,6 +2,7 @@ package lab.concat;
 
 import java.util.List;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 /**
  * The same comma-separated join written four ways. All of them read the list by index, so they
@@ -40,6 +41,36 @@ public final class Joiners {
       result.append(SEPARATOR).append(parts.get(i));
     }
     return result.toString();
+  }
+
+  /**
+   * {@link #stringBuilder} with room for the whole result from the start. Adding up the lengths first
+   * is part of the cost.
+   */
+  public static String stringBuilderPresized(List<String> parts) {
+    if (parts.isEmpty()) {
+      return "";
+    }
+    int capacity = (parts.size() - 1) * SEPARATOR.length();
+    for (int i = 0; i < parts.size(); i++) {
+      capacity += parts.get(i).length();
+    }
+    StringBuilder result = new StringBuilder(capacity);
+    result.append(parts.getFirst());
+    for (int i = 1; i < parts.size(); i++) {
+      result.append(SEPARATOR).append(parts.get(i));
+    }
+    return result.toString();
+  }
+
+  /** The JDK's one-liner for a list. */
+  public static String stringJoin(List<String> parts) {
+    return String.join(SEPARATOR, parts);
+  }
+
+  /** The JDK's one-liner for a stream. */
+  public static String collectorsJoining(List<String> parts) {
+    return parts.stream().collect(Collectors.joining(SEPARATOR));
   }
 
   /** {@link #stringBuilder} with synchronized methods. */

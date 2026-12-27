@@ -35,7 +35,10 @@ class JoinersTest {
         () -> assertEquals(expected, Joiners.naive(parts)),
         () -> assertEquals(expected, Joiners.stringBuilder(parts)),
         () -> assertEquals(expected, Joiners.stringBuffer(parts)),
-        () -> assertEquals(expected, Joiners.stringJoiner(parts)));
+        () -> assertEquals(expected, Joiners.stringJoiner(parts)),
+        () -> assertEquals(expected, Joiners.stringBuilderPresized(parts)),
+        () -> assertEquals(expected, Joiners.stringJoin(parts)),
+        () -> assertEquals(expected, Joiners.collectorsJoining(parts)));
   }
 
   @Test

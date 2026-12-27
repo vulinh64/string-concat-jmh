@@ -66,4 +66,19 @@ public class StringConcatBenchmark {
   public String stringJoiner() {
     return Joiners.stringJoiner(parts);
   }
+
+  @Benchmark
+  public String stringBuilderPresized() {
+    return Joiners.stringBuilderPresized(parts);
+  }
+
+  @Benchmark
+  public String stringJoin() {
+    return Joiners.stringJoin(parts);
+  }
+
+  @Benchmark
+  public String collectorsJoining() {
+    return Joiners.collectorsJoining(parts);
+  }
 }
