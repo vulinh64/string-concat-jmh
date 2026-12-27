@@ -15,9 +15,9 @@ public final class Joiners {
   private Joiners() {}
 
   /**
-   * Naive concatenation: every iteration copies everything joined so far into a new String. It is
-   * written as one expression because {@code result += SEPARATOR + part} would also create a
-   * temporary String for the right-hand side.
+   * Naive concatenation: every iteration copies everything joined so far into a new String. Writing
+   * it as {@code result += SEPARATOR + part} makes no difference: javac 25 compiles both to the same
+   * bytecode.
    */
   public static String naive(List<String> parts) {
     if (parts.isEmpty()) {
